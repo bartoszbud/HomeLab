@@ -1,0 +1,7 @@
+#SPDX-License-Identifier: MIT-0
+---
+# defaults file for lxc_dns
+lxc_dns_nameservers:
+  - 10.0.2.4
+  - 10.0.2.5
+lxc_dns_searchdomain: lab.pl

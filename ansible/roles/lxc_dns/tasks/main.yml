@@ -1,0 +1,49 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for lxc_dns
+
+- name: Get list of LXC containers
+  ansible.builtin.command: lxc-ls --quiet --running
+  register: lxc_dns_lxc_containers
+  changed_when: false
+  tags: always
+
+- name: Show LXC container IDs
+  ansible.builtin.debug:
+    var: lxc_dns_lxc_containers.stdout_lines
+  tags: never, debug
+
+- name: List containers on the host
+  ansible.builtin.debug:
+    msg: "Host {{ inventory_hostname }} keeps: {{ lxc_dns_lxc_containers.stdout_lines }}"
+  tags: always
+
+- name: Check if DNS and search domain is appropriate
+  ansible.builtin.command:
+    cmd: "pct config {{ container_id }}"
+  loop: "{{ lxc_dns_lxc_containers.stdout_lines | map('trim') | reject('equalto', '') | list }}"
+  loop_control:
+    loop_var: container_id
+    label: "{{ container_id }}"
+  register: lxc_dns_check
+  changed_when: false
+  failed_when: false
+  tags: always
+
+- name: Set DNS and search domain
+  ansible.builtin.command:
+    cmd: >-
+      pct set {{ container_config.container_id }}
+      --nameserver "{{ lxc_dns_nameservers | join(' ') }}"
+      --searchdomain "{{ lxc_dns_searchdomain }}"
+  loop: "{{ lxc_dns_check.results }}"
+  loop_control:
+    loop_var: container_config
+    label: "{{ container_config.container_id }}"
+  when: >
+    ('nameserver: ' ~ (lxc_dns_nameservers | join(' '))) not in container_config.stdout_lines
+    or
+    ('searchdomain: ' ~ lxc_dns_searchdomain) not in container_config.stdout_lines
+  register: lxc_dns_set
+  changed_when: true
+  notify: Reboot LXC
