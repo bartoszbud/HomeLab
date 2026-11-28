@@ -35,6 +35,10 @@ dv-rp1           IN      A       10.0.2.10
 dv-rp2           IN      A       10.0.2.11
 pr-rp1           IN      A       10.0.2.12
 pr-rp2           IN      A       10.0.2.13
+dv-proxy1        IN      A       10.0.2.14
+dv-proxy2        IN      A       10.0.2.15
+pr-proxy1        IN      A       10.0.2.16
+pr-proxy2        IN      A       10.0.2.17
 dv-bastion1      IN      A       10.0.3.2
 dv-bastion2      IN      A       10.0.3.3
 pr-bastion1      IN      A       10.0.3.4

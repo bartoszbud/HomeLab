@@ -1,3 +1,17 @@
 #SPDX-License-Identifier: MIT-0
 ---
 # defaults file for hardening
+sshd_settings:
+  PasswordAuthentication: "no"
+  AllowTcpForwarding: "no"
+  ClientAliveCountMax: "2"
+  Compression: "no"
+  GatewayPorts: "no"
+  LogLevel: "VERBOSE"
+  MaxAuthTries: "1"
+  MaxSessions: "2"
+  TCPKeepAlive: "no"
+  X11Forwarding: "no"
+  AllowAgentForwarding: "no"
+
+sshd_settings_override: {}
