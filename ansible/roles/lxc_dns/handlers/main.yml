@@ -1,0 +1,10 @@
+#SPDX-License-Identifier: MIT-0
+---
+# handlers file for lxc_dns
+- name: Reboot LXC
+  ansible.builtin.command:
+    cmd: "pct reboot {{ item.container_config.container_id }}"
+  loop: "{{ lxc_dns_set.results | selectattr('changed') | list }}"
+  loop_control:
+    label: "{{ item.container_config.container_id }}"
+  changed_when: true
