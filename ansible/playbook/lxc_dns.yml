@@ -1,0 +1,5 @@
+- name: Switch LXC containers to internal DNS
+  hosts: dc
+  become: false
+  roles:
+    - { role: lxc_dns }
