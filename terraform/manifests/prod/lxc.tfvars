@@ -167,6 +167,62 @@ lxc_instances = {
       ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDYVcbIvFDJgRFjZmG7BPCDnVVK+CNU8BJtVHWmcwh0N lxc
     EOT
   }
+  "sp1" = {
+    name         = "pr-proxy1"
+    description  = "Managed by Terraform.\n"
+    tags         = "prod;proxy"
+    target_node  = "pve1"
+    start        = true
+    onboot       = true
+    vmid         = 216
+    hostname     = "pr-proxy1"
+    ostemplate   = "utils:vztmpl/rocky-10-20260913.tar.xz"
+    password     = "StrongPassword123!"
+    cores        = 1
+    memory       = 512
+    rootfs = {
+      storage = "local-lvm"
+      size    = "8G"
+    }
+    network = {
+      name   = "eth0"
+      bridge = "vmbr0"
+      ip     = "10.0.2.16/24"
+      gw     = "10.0.2.1"
+      tag    = "2"
+    }
+    ssh_public_keys = <<-EOT
+      ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDYVcbIvFDJgRFjZmG7BPCDnVVK+CNU8BJtVHWmcwh0N lxc
+    EOT
+  }
+  "sp2" = {
+    name         = "pr-proxy2"
+    description  = "Managed by Terraform.\n"
+    tags         = "prd;proxy"
+    target_node  = "pve2"
+    start        = true
+    onboot       = true
+    vmid         = 217
+    hostname     = "pr-proxy2"
+    ostemplate   = "utils:vztmpl/rocky-10-20260913.tar.xz"
+    password     = "StrongPassword123!"
+    cores        = 1
+    memory       = 512
+    rootfs = {
+      storage = "local-lvm"
+      size    = "8G"
+    }
+    network = {
+      name   = "eth0"
+      bridge = "vmbr0"
+      ip     = "10.0.2.17/24"
+      gw     = "10.0.2.1"
+      tag    = "2"
+    }
+    ssh_public_keys = <<-EOT
+      ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDYVcbIvFDJgRFjZmG7BPCDnVVK+CNU8BJtVHWmcwh0N lxc
+    EOT
+  }
   "bastion1" = {
     name         = "pr-bastion1"
     description  = "Managed by Terraform.\n"
