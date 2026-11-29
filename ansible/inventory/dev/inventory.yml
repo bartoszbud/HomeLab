@@ -19,13 +19,13 @@ all:
         dns:
           hosts: 
             dns_master:
-              ansible_host: dv-dns1
+              ansible_host: 10.0.2.2
               ssh_port: 22
               ansible_user: admin
               ansible_ssh_private_key_file: ~/.ssh/lxc
               ansible_become: true
             dns_slave:
-              ansible_host: dv-dns2
+              ansible_host: 10.0.2.3
               ssh_port: 22
               ansible_user: admin
               ansible_ssh_private_key_file: ~/.ssh/lxc

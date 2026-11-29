@@ -1,1 +1,1 @@
-ansible_ssh_common_args: '-J dv-bastion1'
+ansible_ssh_common_args: '-o StrictHostKeyChecking=no -J dv-bastion1'
