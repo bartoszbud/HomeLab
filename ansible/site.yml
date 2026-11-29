@@ -1,10 +1,14 @@
+- name: Apply LXC containers common configuration
+  ansible.builtin.import_playbook: playbook/lxc_common.yml
 - name: Deploy DNS services
   ansible.builtin.import_playbook: playbook/dns.yml
-- name: Configure SSH on LXC containers
-  ansible.builtin.import_playbook: playbook/lxc_common.yml
-#- name: Deploy DNS services
-#  ansible.builtin.import_playbook: playbook/dns.yml
+- name: Apply LXC containers DNS settings
+  ansible.builtin.import_playbook: playbook/lxc_dns.yml
 - name: Apply common configurations
   ansible.builtin.import_playbook: playbook/common.yml
 - name: Hardening
   ansible.builtin.import_playbook: playbook/hardening.yml
+#- name: Configure load balancer
+#  ansible.builtin.import_playbook: playbook/load_balancer.yml
+#- name: Configure reverse proxy servers
+#  ansible.builtin.import_playbook: playbook/reverse_proxy.yml
