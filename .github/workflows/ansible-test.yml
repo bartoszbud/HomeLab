@@ -29,6 +29,8 @@ jobs:
               - 'ansible/roles/reverse_proxy/**'
             ansible/roles/load_balancer:
               - 'ansible/roles/load_balancer/**'
+            ansible/roles/proxy:
+              - 'ansible/role/proxy/**'
 
   main:
     runs-on: ubuntu-latest
