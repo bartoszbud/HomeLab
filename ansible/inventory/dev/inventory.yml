@@ -1,50 +1,128 @@
 all:
   children:
-    dc:
-      hosts:
-        pve0:
-          ansible_host: 10.0.0.2
-          ssh_port: 22
-          ansible_user: root
-          ansible_ssh_private_key_file: ~/.ssh/proxmox
-          ansible_become: false
-        pve1:
-          ansible_host: 10.0.0.3
-          ssh_port: 22
-          ansible_user: root
-          ansible_ssh_private_key_file: ~/.ssh/proxmox
-          ansible_become: false
-        pve2:
-          ansible_host: 10.0.0.4
-          ssh_port: 22
-          ansible_user: root
-          ansible_ssh_private_key_file: ~/.ssh/proxmox
-          ansible_become: false
-    dns:
-      hosts: 
-        dns_master:
-          ansible_host: 10.0.1.50
-          ssh_port: 22
-          ansible_user: admin
-          ansible_ssh_private_key_file: ~/.ssh/lxc
-          ansible_become: true
-        dns_slave:
-          ansible_host: 10.0.1.51
-          ssh_port: 22
-          ansible_user: admin
-          ansible_ssh_private_key_file: ~/.ssh/lxc
-          ansible_become: true
-    load_balancer:
-      hosts:
-        lb_master:
-          ansible_host: p-lb1.lab.pl
-          ssh_port: 22
-          ansible_user: admin
-          ansible_ssh_private_key_file: ~/.ssh/id_rsa_mikrus
-          ansible_become: true
-        lb_slave:
-          ansible_host: p-lb2.lab.pl
-          ssh_port: 22
-          ansible_user: admin
-          ansible_ssh_private_key_file: ~/.ssh/id_rsa_mikrus
-          ansible_become: true
+    lxc:
+      children:
+        bastion:
+          hosts:
+            bastion_1:
+              ansible_host: dv-bastion1.lab.pl
+              ssh_port: 22
+              ansible_user: admin
+              ansible_ssh_private_key_file: ~/.ssh/lxc
+              ansible_become: true
+            bastion_2:
+              ansible_host: dv-bastion2.lab.pl
+              ssh_port: 22
+              ansible_user: admin
+              ansible_ssh_private_key_file: ~/.ssh/lxc
+              ansible_become: true
+        dns:
+          hosts: 
+            dns_master:
+              ansible_host: dv-dns1
+              ssh_port: 22
+              ansible_user: admin
+              ansible_ssh_private_key_file: ~/.ssh/lxc
+              ansible_become: true
+            dns_slave:
+              ansible_host: dv-dns2
+              ssh_port: 22
+              ansible_user: admin
+              ansible_ssh_private_key_file: ~/.ssh/lxc
+              ansible_become: true
+        load_balancer:
+          hosts:
+            lb_master:
+              ansible_host: dv-lb1.lab.pl
+              ssh_port: 22
+              ansible_user: admin
+              ansible_ssh_private_key_file: ~/.ssh/lxc
+              ansible_become: true
+            lb_slave:
+              ansible_host: dv-lb2.lab.pl
+              ssh_port: 22
+              ansible_user: admin
+              ansible_ssh_private_key_file: ~/.ssh/lxc
+              ansible_become: true
+        reverse_proxy:
+          hosts:
+            rp_master:
+              ansible_host: dv-rp1.lab.pl
+              ssh_port: 22
+              ansible_user: admin
+              ansible_ssh_private_key_file: ~/.ssh/lxc
+              ansible_become: true
+            rp_slave:
+              ansible_host: dv-rp2.lab.pl
+              ssh_port: 22
+              ansible_user: admin
+              ansible_ssh_private_key_file: ~/.ssh/lxc
+              ansible_become: true
+        proxy:
+          hosts:
+            proxy_master:
+              ansible_host: dv-proxy1.lab.pl
+              ssh_port: 22
+              ansible_user: admin
+              ansible_ssh_private_key_file: ~/.ssh/lxc
+              ansible_become: true
+            proxy_slave:
+              ansible_host: dv-proxy2.lab.pl
+              ssh_port: 22
+              ansible_user: admin
+              ansible_ssh_private_key_file: ~/.ssh/lxc
+              ansible_become: true
+    vm:
+      children:
+        database:
+          hosts:
+            db_master:
+              ansible_host: dv-db1.lab.pl
+              ssh_port: 22
+              ansible_user: admin
+              ansible_ssh_private_key_file: ~/.ssh/lxc
+              ansible_become: true
+            db_slave:
+              ansible_host: dv-db2.lab.pl
+              ssh_port: 22
+              ansible_user: admin
+              ansible_ssh_private_key_file: ~/.ssh/lxc
+              ansible_become: true
+        kubernetes:
+          hosts:
+            kube_m1:
+              ansible_host: dv-kube-m1.lab.pl
+              ssh_port: 22
+              ansible_user: admin
+              ansible_ssh_private_key_file: ~/.ssh/lxc
+              ansible_become: true
+            kube_m2:
+              ansible_host: dv-kube-m2.lab.pl
+              ssh_port: 22
+              ansible_user: admin
+              ansible_ssh_private_key_file: ~/.ssh/lxc
+              ansible_become: true
+            kube_m3:
+              ansible_host: dv-kube-m3.lab.pl
+              ssh_port: 22
+              ansible_user: admin
+              ansible_ssh_private_key_file: ~/.ssh/lxc
+              ansible_become: true
+            kube_w1:
+              ansible_host: dv-kube-w1.lab.pl
+              ssh_port: 22
+              ansible_user: admin
+              ansible_ssh_private_key_file: ~/.ssh/lxc
+              ansible_become: true
+            kube_w2:
+              ansible_host: dv-kube-w2.lab.pl
+              ssh_port: 22
+              ansible_user: admin
+              ansible_ssh_private_key_file: ~/.ssh/lxc
+              ansible_become: true
+            kube_w3:
+              ansible_host: dv-kube-w3.lab.pl
+              ssh_port: 22
+              ansible_user: admin
+              ansible_ssh_private_key_file: ~/.ssh/lxc
+              ansible_become: true
