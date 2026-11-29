@@ -1,0 +1,36 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for proxy
+- name: Update apt cache
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+  when: ansible_os_family == "Debian"
+  tags: deploy
+  
+- name: Install packages
+  ansible.builtin.package:
+    name: "{{ item }}"
+    state: present
+  loop: "{{ proxy_packages }}"
+  when: proxy_packages is defined and proxy_packages | length > 0 #and inventory_hostname in groups['dns']
+  tags: deploy
+
+- name: Apply Squid config
+  ansible.builtin.template:
+    src: squid.conf.j2
+    dest: /etc/squid/squid.conf
+    owner: root
+    group: root
+    mode: "0644"
+    backup: true
+    validate: squid -k parse -f %s
+  notify: Reconfigure squid
+  tags: deploy, update
+
+- name: Start and enable Squid proxy service
+  ansible.builtin.systemd:
+    name: squid
+    state: restarted
+    enabled: yes
+  tags: deploy, update
