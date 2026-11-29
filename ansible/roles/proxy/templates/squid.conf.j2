@@ -1,0 +1,39 @@
+# {{ ansible_managed }}
+http_port {{ proxy_port }}
+
+{% for net in proxy_allowed_networks %}
+acl localnet src {{ net }}
+{% endfor %}
+{% for p in proxy_ssl_ports %}
+acl SSL_ports port {{ p }}
+{% endfor %}
+{% for p in proxy_safe_ports %}
+acl Safe_ports port {{ p }}
+{% endfor %}
+acl CONNECT method CONNECT
+
+http_access deny !Safe_ports
+http_access deny CONNECT !SSL_ports
+http_access allow localhost manager
+http_access deny manager
+http_access allow localhost
+http_access allow localnet
+http_access deny all
+
+cache_dir ufs {{ proxy_cache_dir }} {{ proxy_cache_size_mb }} 16 256
+cache_mem {{ proxy_cache_mem_mb }} MB
+maximum_object_size {{ proxy_max_object_size_mb }} MB
+coredump_dir {{ proxy_cache_dir }}
+
+{% if proxy_dns_nameservers | length > 0 %}
+dns_nameservers {{ proxy_dns_nameservers | join(' ') }}
+{% endif %}
+
+forwarded_for delete
+via off
+
+refresh_pattern ^ftp:           1440    20%     10080
+refresh_pattern -i (/cgi-bin/|\?) 0     0%      0
+refresh_pattern .               0       20%     4320
+
+{{ proxy_extra_config }}
