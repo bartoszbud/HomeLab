@@ -16,13 +16,9 @@ lxc_instances = {
       storage = "local-lvm"
       size    = "8G"
     }
-    network = {
-      name   = "eth0"
-      bridge = "vmbr0"
-      ip     = "10.0.2.4/24"
-      gw     = "10.0.2.1"
-      tag    = "2"
-    }
+    networks = [
+      { name = "eth0", bridge = "vmbr0", ip = "10.0.2.4/24", gw = "10.0.2.1", tag = "2" }
+    ]
     ssh_public_keys = <<-EOT
       ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDYVcbIvFDJgRFjZmG7BPCDnVVK+CNU8BJtVHWmcwh0N lxc
     EOT
@@ -44,13 +40,9 @@ lxc_instances = {
       storage = "local-lvm"
       size    = "8G"
     }
-    network = {
-      name   = "eth0"
-      bridge = "vmbr0"
-      ip     = "10.0.2.5/24"
-      gw     = "10.0.2.1"
-      tag    = "2"
-    }
+    networks = [
+      { name = "eth0", bridge = "vmbr0", ip = "10.0.2.5/24", gw = "10.0.2.1", tag = "2" }
+    ]
     ssh_public_keys = <<-EOT
       ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDYVcbIvFDJgRFjZmG7BPCDnVVK+CNU8BJtVHWmcwh0N lxc
     EOT
@@ -72,13 +64,10 @@ lxc_instances = {
       storage = "local-lvm"
       size    = "8G"
     }
-    network = {
-      name   = "eth0"
-      bridge = "vmbr0"
-      ip     = "10.0.2.8/24"
-      gw     = "10.0.2.1"
-      tag    = "2"
-    }
+    networks = [
+      { name = "eth0", bridge = "vmbr0", ip = "10.0.2.8/24", gw = "10.0.2.1", tag = "2" },
+      { name = "eth1", bridge = "vmbr0", ip = "10.0.4.8/24", gw = "10.0.4.1", tag = "4" }
+    ]
     ssh_public_keys = <<-EOT
       ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDYVcbIvFDJgRFjZmG7BPCDnVVK+CNU8BJtVHWmcwh0N lxc
     EOT
@@ -100,13 +89,10 @@ lxc_instances = {
       storage = "local-lvm"
       size    = "8G"
     }
-    network = {
-      name   = "eth0"
-      bridge = "vmbr0"
-      ip     = "10.0.2.9/24"
-      gw     = "10.0.2.1"
-      tag    = "2"
-    }
+    networks = [
+      { name = "eth0", bridge = "vmbr0", ip = "10.0.2.9/24", gw = "10.0.2.1", tag = "2" },
+      { name = "eth1", bridge = "vmbr0", ip = "10.0.4.9/24", gw = "10.0.4.1", tag = "4" }
+    ]
     ssh_public_keys = <<-EOT
       ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDYVcbIvFDJgRFjZmG7BPCDnVVK+CNU8BJtVHWmcwh0N lxc
     EOT
@@ -128,13 +114,9 @@ lxc_instances = {
       storage = "local-lvm"
       size    = "8G"
     }
-    network = {
-      name   = "eth0"
-      bridge = "vmbr0"
-      ip     = "10.0.2.12/24"
-      gw     = "10.0.2.1"
-      tag    = "2"
-    }
+    networks = [
+      { name = "eth0", bridge = "vmbr0", ip = "10.0.2.12/24", gw = "10.0.2.1", tag = "2" }
+    ]
     ssh_public_keys = <<-EOT
       ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDYVcbIvFDJgRFjZmG7BPCDnVVK+CNU8BJtVHWmcwh0N lxc
     EOT
@@ -156,13 +138,9 @@ lxc_instances = {
       storage = "local-lvm"
       size    = "8G"
     }
-    network = {
-      name   = "eth0"
-      bridge = "vmbr0"
-      ip     = "10.0.2.13/24"
-      gw     = "10.0.2.1"
-      tag    = "2"
-    }
+    networks = [
+      { name = "eth0", bridge = "vmbr0", ip = "10.0.2.13/24", gw = "10.0.2.1", tag = "2" }
+    ]
     ssh_public_keys = <<-EOT
       ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDYVcbIvFDJgRFjZmG7BPCDnVVK+CNU8BJtVHWmcwh0N lxc
     EOT
@@ -184,13 +162,9 @@ lxc_instances = {
       storage = "local-lvm"
       size    = "8G"
     }
-    network = {
-      name   = "eth0"
-      bridge = "vmbr0"
-      ip     = "10.0.2.16/24"
-      gw     = "10.0.2.1"
-      tag    = "2"
-    }
+    networks = [
+      { name = "eth0", bridge = "vmbr0", ip = "10.0.2.16/24", gw = "10.0.2.1", tag = "2" }
+    ]
     ssh_public_keys = <<-EOT
       ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDYVcbIvFDJgRFjZmG7BPCDnVVK+CNU8BJtVHWmcwh0N lxc
     EOT
@@ -212,13 +186,9 @@ lxc_instances = {
       storage = "local-lvm"
       size    = "8G"
     }
-    network = {
-      name   = "eth0"
-      bridge = "vmbr0"
-      ip     = "10.0.2.17/24"
-      gw     = "10.0.2.1"
-      tag    = "2"
-    }
+    networks = [
+      { name = "eth0", bridge = "vmbr0", ip = "10.0.2.17/24", gw = "10.0.2.1", tag = "2" }
+    ]
     ssh_public_keys = <<-EOT
       ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDYVcbIvFDJgRFjZmG7BPCDnVVK+CNU8BJtVHWmcwh0N lxc
     EOT
@@ -240,13 +210,9 @@ lxc_instances = {
       storage = "local-lvm"
       size    = "8G"
     }
-    network = {
-      name   = "eth0"
-      bridge = "vmbr0"
-      ip     = "10.0.3.4/24"
-      gw     = "10.0.3.1"
-      tag    = "3"
-    }
+    networks = [
+      { name = "eth0", bridge = "vmbr0", ip = "10.0.3.4/24", gw = "10.0.3.1", tag = "3" }
+    ]
     ssh_public_keys = <<-EOT
       ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDYVcbIvFDJgRFjZmG7BPCDnVVK+CNU8BJtVHWmcwh0N lxc
     EOT
@@ -268,13 +234,9 @@ lxc_instances = {
       storage = "local-lvm"
       size    = "8G"
     }
-    network = {
-      name   = "eth0"
-      bridge = "vmbr0"
-      ip     = "10.0.3.5/24"
-      gw     = "10.0.3.1"
-      tag    = "3"
-    }
+    networks = [
+      { name = "eth0", bridge = "vmbr0", ip = "10.0.3.5/24", gw = "10.0.3.1", tag = "3" }
+    ]
     ssh_public_keys = <<-EOT
       ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDYVcbIvFDJgRFjZmG7BPCDnVVK+CNU8BJtVHWmcwh0N lxc
     EOT
