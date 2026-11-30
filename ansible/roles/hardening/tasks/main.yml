@@ -42,6 +42,6 @@
     line: "{{ item.key }} {{ item.value }}"
     state: present
     validate: /usr/sbin/sshd -t -f %s
-  loop: "{{ sshd_settings | combine(sshd_settings_override) | dict2items }}"
+  loop: "{{ hardening_sshd_settings | combine(hardening_sshd_settings_override) | dict2items }}"
   notify:
     - Restart sshd

@@ -5,4 +5,3 @@ common_timezone: Europe/Warsaw
 common_proxy_enabled: true
 common_proxy_url: ""
 common_no_proxy: ""
-

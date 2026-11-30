@@ -1,6 +1,6 @@
 ansible_ssh_common_args: ''
 
-sshd_settings_override:
+hardening_sshd_settings_override:
   AllowTcpForwarding: "yes"
   MaxAuthTries: "3"
   MaxSessions: "10"
