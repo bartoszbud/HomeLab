@@ -34,3 +34,66 @@
         that:
           - tz_check.stdout == common_timezone
         fail_msg: "Timezone is {{ tz_check.stdout }}, expected {{ common_timezone }}"
+    
+    - name: Read /etc/environment
+      ansible.builtin.slurp:
+        src: /etc/environment
+      register: env_file
+
+    - name: Set environment content fact
+      ansible.builtin.set_fact:
+        env_content: "{{ env_file.content | b64decode }}"
+
+    - name: Check proxy env vars are set
+      ansible.builtin.assert:
+        that:
+          - "'http_proxy=' ~ common_proxy_url in env_content"
+          - "'https_proxy=' ~ common_proxy_url in env_content"
+          - "'HTTP_PROXY=' ~ common_proxy_url in env_content"
+          - "'HTTPS_PROXY=' ~ common_proxy_url in env_content"
+          - "'no_proxy=' ~ (common_no_proxy | join(',')) in env_content"
+          - "'NO_PROXY=' ~ (common_no_proxy | join(',')) in env_content"
+        fail_msg: "Proxy env not set correctly in /etc/environment"
+      when: common_proxy_enabled | bool
+
+    - name: Check proxy env vars are absent
+      ansible.builtin.assert:
+        that:
+          - "'ANSIBLE MANAGED PROXY' not in env_content"
+        fail_msg: "Proxy block present in /etc/environment but proxy disabled"
+      when: not common_proxy_enabled | bool
+
+    - name: Read apt proxy config
+      ansible.builtin.slurp:
+        src: /etc/apt/apt.conf.d/95proxy
+      register: apt_proxy
+      when:
+        - ansible_facts['os_family'] == "Debian"
+        - common_proxy_enabled | bool
+
+    - name: Check apt proxy config
+      ansible.builtin.assert:
+        that:
+          - "'Acquire::http::Proxy \"' ~ common_proxy_url ~ '\";' in (apt_proxy.content | b64decode)"
+          - "'Acquire::https::Proxy \"' ~ common_proxy_url ~ '\";' in (apt_proxy.content | b64decode)"
+        fail_msg: "apt proxy not configured"
+      when:
+        - ansible_facts['os_family'] == "Debian"
+        - common_proxy_enabled | bool
+
+    - name: Read dnf.conf
+      ansible.builtin.slurp:
+        src: /etc/dnf/dnf.conf
+      register: dnf_conf
+      when:
+        - ansible_facts['os_family'] == "RedHat"
+        - common_proxy_enabled | bool
+
+    - name: Check dnf proxy config
+      ansible.builtin.assert:
+        that:
+          - "'proxy = ' ~ common_proxy_url in (dnf_conf.content | b64decode)"
+        fail_msg: "dnf proxy not configured"
+      when:
+        - ansible_facts['os_family'] == "RedHat"
+        - common_proxy_enabled | bool
