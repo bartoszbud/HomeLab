@@ -1,0 +1,5 @@
+- name: Configure load balancer
+  hosts: load_balancer
+  become: true
+  roles: 
+    - { role: load_balancer }

@@ -4,3 +4,6 @@
 load_balancer_packages:
   - haproxy
   - keepalived
+
+load_balancer_state: "{{ 'MASTER' if load_balancer_role == 'primary' else 'BACKUP' }}"
+load_balancer_priority: "{{ 101 if load_balancer_role == 'primary' else 100 }}"
