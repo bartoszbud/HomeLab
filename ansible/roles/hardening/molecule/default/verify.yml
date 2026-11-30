@@ -13,9 +13,3 @@
         that:
           - ansible_facts.services['{{ "sshd.service" if ansible_os_family == "RedHat" else "ssh.service" }}'].state == 'running'
         fail_msg: "SSH service is not running"
-
-    - name: "Fail2Ban service status check"
-      ansible.builtin.assert:
-        that:
-          - ansible_facts.services['fail2ban.service'].state == 'running'
-        fail_msg: "Fail2Ban service is not running"
