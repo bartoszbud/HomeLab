@@ -1,0 +1,57 @@
+# {{ ansible_managed }}
+
+global
+    log         {{ load_balancer_haproxy_log }}
+    chroot      /var/lib/haproxy
+    pidfile     /var/run/haproxy.pid
+    maxconn     {{ load_balancer_haproxy_global_maxconn }}
+    user        haproxy
+    group       haproxy
+    daemon
+    stats socket /var/lib/haproxy/stats
+    ssl-default-bind-ciphers PROFILE=SYSTEM
+    ssl-default-server-ciphers PROFILE=SYSTEM
+
+defaults
+    mode                    http
+    log                     global
+    option                  httplog
+    option                  dontlognull
+    option http-server-close
+    option forwardfor       except 127.0.0.0/8
+    option                  redispatch
+    retries                 3
+    timeout http-request    10s
+    timeout queue           1m
+    timeout connect         10s
+    timeout client          1m
+    timeout server          1m
+    timeout http-keep-alive 10s
+    timeout check           10s
+    maxconn                 {{ load_balancer_haproxy_defaults_maxconn }}
+{% for f in load_balancer_haproxy_frontends %}
+
+frontend {{ f.name }}
+    bind {{ f.bind }}
+{% if f.mode is defined %}
+    mode {{ f.mode }}
+{% endif %}
+    default_backend {{ f.default_backend }}
+{% endfor %}
+{% for b in load_balancer_haproxy_backends %}
+
+backend {{ b.name }}
+    balance {{ b.balance | default('roundrobin') }}
+{% if b.mode is defined %}
+    mode {{ b.mode }}
+{% endif %}
+{% for o in b.options | default([]) %}
+    option {{ o }}
+{% endfor %}
+{% if b.default_server is defined %}
+    default-server {{ b.default_server }}
+{% endif %}
+{% for s in b.servers %}
+    server {{ s.name }} {{ s.ip }}:{{ b.port }} {{ b.server_params | default('check') }}
+{% endfor %}
+{% endfor %}

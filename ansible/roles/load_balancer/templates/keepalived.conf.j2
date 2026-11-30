@@ -1,0 +1,41 @@
+# {{ ansible_managed }}
+
+{% for s in load_balancer_scripts %}
+vrrp_script {{ s.name }} {
+    script "{{ s.script }}"
+    interval {{ s.interval }}
+{% if s.weight is defined %}
+    weight {{ s.weight }}
+{% endif %}
+{% if s.fall is defined %}
+    fall {{ s.fall }}
+{% endif %}
+{% if s.rise is defined %}
+    rise {{ s.rise }}
+{% endif %}
+}
+
+{% endfor %}
+{% for i in load_balancer_instances %}
+vrrp_instance {{ i.name }} {
+    state {{ i.state | default(load_balancer_state) }}
+    interface {{ i.interface | default(load_balancer_interface) }}
+    virtual_router_id {{ i.vrid }}
+    priority {{ i.priority | default(load_balancer_priority) }}
+    authentication {
+        auth_type PASS
+        auth_pass {{ i.auth_pass | default(load_balancer_auth_pass) }}
+    }
+    virtual_ipaddress {
+        {{ i.vip }}
+    }
+{% if i.track_scripts is defined %}
+    track_script {
+{% for t in i.track_scripts %}
+        {{ t }}
+{% endfor %}
+    }
+{% endif %}
+}
+
+{% endfor %}
