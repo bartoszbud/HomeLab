@@ -129,6 +129,12 @@ variable "gateway" {
   default     = ""
 }
 
+variable "vlan_id" {
+  description = "VLAN ID for the VM"
+  type        = number
+  default     = 0
+}
+
 variable "dns_domain" {
   description = "DNS domain for the VM"
   type        = string
