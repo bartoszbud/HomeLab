@@ -19,6 +19,7 @@ module "vm" {
   network_bridge      = each.value.network_bridge
   ip_address          = each.value.ip_address
   gateway             = each.value.gateway
+  vlan_id             = each.value.vlan_id
   dns_domain          = each.value.dns_domain
   dns_servers         = each.value.dns_servers
   username            = each.value.username

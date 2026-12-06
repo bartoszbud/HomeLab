@@ -42,6 +42,7 @@ variable "vm_instances" {
     network_bridge      = string
     ip_address          = string
     gateway             = string
+    vlan_id             = number
     dns_domain          = string
     dns_servers         = list(string)
     username            = string
