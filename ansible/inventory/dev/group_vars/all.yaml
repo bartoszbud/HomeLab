@@ -1,5 +1,5 @@
-ansible_ssh_common_args: '-o StrictHostKeyChecking=no -J dv-bastion1'
-common_proxy_url: "10.0.2.14:3128"
+ansible_ssh_common_args: '-o StrictHostKeyChecking=no -J admin@dv-bastion1'
+common_proxy_url: "http://proxy-dev.lab.pl:3128"
 common_no_proxy:
   - localhost
   - 127.0.0.1

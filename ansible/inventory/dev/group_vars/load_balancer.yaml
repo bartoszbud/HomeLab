@@ -1,4 +1,4 @@
-load_balancer_interface: eth1
+load_balancer_interface: eth0
 load_balancer_auth_pass: "1111"
 
 load_balancer_scripts:
@@ -14,7 +14,7 @@ load_balancer_scripts:
   #   rise: 2
 
 load_balancer_instances:
-  - { name: VI_1, vrid: 101, vip: 10.0.4.10 }
+  - { name: VI_1, vrid: 101, vip: 10.0.2.20 }
 #  - { name: VI_2,  vrid: 102, vip: 10.0.4.12, track_script: [check_apiserver] }
 
 load_balancer_haproxy_log: "127.0.0.1 local2"
@@ -27,7 +27,7 @@ load_balancer_haproxy_rp_servers:
 
 load_balancer_haproxy_frontends:
   - name: proxy
-    bind: "10.0.4.10:3128"
+    bind: "10.0.2.20:3128"
     default_backend: proxy
 #  - name: main
 #    bind: "10.0.0.12:80"
@@ -45,7 +45,7 @@ load_balancer_haproxy_backends:
     port: 3128
     servers:
       - { name: dv-proxy1, ip: 10.0.2.14 }
-      - { name: dv-proxy2, ip: 10.0.2.15 }
+      - { name: dv-proxy2, ip: 10.0.2.15, backup: true }
 #  - name: rp-nossl
 #    port: 80
 #    servers: "{{ load_balancer_haproxy_rp_servers }}"

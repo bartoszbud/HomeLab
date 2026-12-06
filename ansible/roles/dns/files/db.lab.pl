@@ -5,7 +5,7 @@
 ;
 $TTL    86400
 @       IN      SOA     lab.pl. root.lab.pl. (
-                       20260922         ; Serial
+                       20261203         ; Serial
                          604800         ; Refresh
                           86400         ; Retry
                         2419200         ; Expire
@@ -85,6 +85,8 @@ www.pve2        IN      A       10.0.1.4
 pve2            IN      A       10.0.1.4
 
 ;Services
+proxy-dev       IN      A       10.0.2.20
+proxy           IN      A       10.0.2.21
 www.minio       IN      A       10.0.4.12
 minio           IN      A       10.0.4.12
 www.s3-minio    IN      A       10.0.4.12

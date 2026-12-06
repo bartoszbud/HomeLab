@@ -11,7 +11,9 @@ proxy_cache_dir: /var/spool/squid
 proxy_cache_size_mb: 1024
 proxy_cache_mem_mb: 256
 proxy_max_object_size_mb: 64
-proxy_dns_nameservers: []
+proxy_dns_nameservers:
+  - 10.0.2.4
+  - 10.0.2.5
 proxy_safe_ports: [80, 443, 21, 70, 210, 280, 488, 591, 777, "1025-65535"]
 proxy_ssl_ports: [443]
 proxy_extra_config: ""
