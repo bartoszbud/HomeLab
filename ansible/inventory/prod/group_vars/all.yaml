@@ -1,5 +1,5 @@
 ansible_ssh_common_args: '-o StrictHostKeyChecking=no -J pr-bastion1'
-common_proxy_url: "10.0.2.16:3128"
+common_proxy_url: "proxy.lab.pl:3128"
 common_no_proxy:
   - localhost
   - 127.0.0.1

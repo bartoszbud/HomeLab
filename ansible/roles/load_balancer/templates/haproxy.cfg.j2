@@ -52,6 +52,6 @@ backend {{ b.name }}
     default-server {{ b.default_server }}
 {% endif %}
 {% for s in b.servers %}
-    server {{ s.name }} {{ s.ip }}:{{ b.port }} {{ b.server_params | default('check') }}
+    server {{ s.name }} {{ s.ip }}:{{ b.port }} {{ b.server_params | default('check') }}{{ ' backup' if s.backup | default(false) else '' }}
 {% endfor %}
 {% endfor %}

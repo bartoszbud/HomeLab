@@ -11,33 +11,6 @@
   ansible.builtin.include_vars: "{{ ansible_facts.os_family }}.yml"
   tags: always
 
-- name: Install packages
-  ansible.builtin.package:
-    name: "{{ item }}"
-    state: present
-  loop: "{{ common_packages }}"
-  when: common_packages is defined and common_packages | length > 0
-  tags: always
-
-- name: Render MOTD template
-  ansible.builtin.command: "figlet {{ ansible_facts.hostname }}"
-  register: common_motd_banner
-  changed_when: false
-  tags: always
-
-- name: Setup motd
-  ansible.builtin.template:
-    src: motd.j2
-    dest: "/etc/motd"
-    mode: '0644'
-  tags: always
-
-- name: Set timezone
-  ansible.builtin.command: "timedatectl set-timezone {{ common_timezone }}"
-  when: common_timezone is defined
-  changed_when: false
-  tags: always
-
 - name: Set system wide proxy
   ansible.builtin.blockinfile:
     path: /etc/environment
@@ -68,8 +41,36 @@
     path: /etc/dnf/dnf.conf
     section: main
     option: proxy
-    value: "{{ common_proxy_url }}"
+    value: "{{ common_proxy_url if common_proxy_enabled else omit }}"
+    state: "{{ 'present' if common_proxy_enabled else 'absent' }}"
     mode: "0644"
   when:
     - ansible_os_family == "RedHat"
     - common_proxy_enabled
+
+- name: Install packages
+  ansible.builtin.package:
+    name: "{{ item }}"
+    state: present
+  loop: "{{ common_packages }}"
+  when: common_packages is defined and common_packages | length > 0
+  tags: always
+
+- name: Render MOTD template
+  ansible.builtin.command: "figlet {{ ansible_facts.hostname }}"
+  register: common_motd_banner
+  changed_when: false
+  tags: always
+
+- name: Setup motd
+  ansible.builtin.template:
+    src: motd.j2
+    dest: "/etc/motd"
+    mode: '0644'
+  tags: always
+
+- name: Set timezone
+  ansible.builtin.command: "timedatectl set-timezone {{ common_timezone }}"
+  when: common_timezone is defined
+  changed_when: false
+  tags: always

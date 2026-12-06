@@ -27,6 +27,17 @@
     reload: true
   tags: bootstrap
 
+- name: Copy SSL certs
+  ansible.builtin.copy:
+    src: "{{ item }}"
+    dest: "/etc/ssl/certs/"
+    owner: root
+    group: root
+    mode: '0644'
+  with_fileglob:
+    - "files/lab.pl.*"
+  tags: bootstrap, update
+
 - name: Copy haproxy config
   ansible.builtin.template:
     src: haproxy.cfg.j2
@@ -42,17 +53,6 @@
     dest: /etc/keepalived/keepalived.conf
     mode: "0644"
   notify: Restart keepalived
-  tags: bootstrap, update
-
-- name: Copy SSL certs
-  ansible.builtin.copy:
-    src: "{{ item }}"
-    dest: "/etc/ssl/certs/"
-    owner: root
-    group: root
-    mode: '0644'
-  with_fileglob:
-    - "files/lab.pl.*"
   tags: bootstrap, update
 
 - name: Start and enable Keepalived services
