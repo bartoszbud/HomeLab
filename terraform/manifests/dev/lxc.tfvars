@@ -66,7 +66,7 @@ lxc_instances = {
     }
     networks = [
       { name = "eth0", bridge = "vmbr0", ip = "10.0.2.6/24", gw = "10.0.2.1", tag = "2" },
-      { name = "eth1", bridge = "vmbr0", ip = "10.0.4.6/24", gw = "10.0.4.1", tag = "4" }
+      { name = "eth1", bridge = "vmbr0", ip = "10.0.6.2/24", gw = "10.0.6.1", tag = "6" }
     ]
     ssh_public_keys = <<-EOT
       ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDYVcbIvFDJgRFjZmG7BPCDnVVK+CNU8BJtVHWmcwh0N lxc
@@ -91,7 +91,7 @@ lxc_instances = {
     }
     networks = [
       { name = "eth0", bridge = "vmbr0", ip = "10.0.2.7/24", gw = "10.0.2.1", tag = "2" },
-      { name = "eth1", bridge = "vmbr0", ip = "10.0.4.7/24", gw = "10.0.4.1", tag = "4" }
+      { name = "eth1", bridge = "vmbr0", ip = "10.0.6.3/24", gw = "10.0.6.1", tag = "6" }
     ]
     ssh_public_keys = <<-EOT
       ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDYVcbIvFDJgRFjZmG7BPCDnVVK+CNU8BJtVHWmcwh0N lxc
