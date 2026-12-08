@@ -33,13 +33,6 @@ load_balancer_haproxy_frontends:
     mode: tcp
     bind: "10.0.6.9:6443"
     default_backend: k8s-dev-1
-#  - name: ssl
-#    bind: "10.0.0.12:443 ssl crt /etc/ssl/certs/lab.pl.crt ssl-min-ver TLSv1.2"
-#    default_backend: rp-ssl
-#  - name: kube
-#    bind: "10.0.2.49:6443"
-#    mode: tcp
-#    default_backend: kubecluster
 
 load_balancer_haproxy_backends:
   - name: proxy
