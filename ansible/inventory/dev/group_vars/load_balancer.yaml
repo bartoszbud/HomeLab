@@ -14,8 +14,8 @@ load_balancer_scripts:
   #   rise: 2
 
 load_balancer_instances:
-  - { name: VI_1, vrid: 101, vip: 10.0.2.20 }
-#  - { name: VI_2,  vrid: 102, vip: 10.0.4.12, track_script: [check_apiserver] }
+  - { name: VI_1, vrid: 101, vip: 10.0.2.20, interface: eth0 }
+  - { name: VI_2, vrid: 102, vip: 10.0.6.9, interface: eth1, track_script: [check_apiserver] }
 
 load_balancer_haproxy_log: "127.0.0.1 local2"
 load_balancer_haproxy_global_maxconn: 4000
@@ -29,9 +29,10 @@ load_balancer_haproxy_frontends:
   - name: proxy
     bind: "10.0.2.20:3128"
     default_backend: proxy
-#  - name: main
-#    bind: "10.0.0.12:80"
-#    default_backend: rp-nossl
+  - name: api-kube-dev
+    mode: tcp
+    bind: "10.0.6.9:6443"
+    default_backend: k8s-dev-1
 #  - name: ssl
 #    bind: "10.0.0.12:443 ssl crt /etc/ssl/certs/lab.pl.crt ssl-min-ver TLSv1.2"
 #    default_backend: rp-ssl
@@ -46,6 +47,13 @@ load_balancer_haproxy_backends:
     servers:
       - { name: dv-proxy1, ip: 10.0.2.14 }
       - { name: dv-proxy2, ip: 10.0.2.15, backup: true }
+  - name: k8s-dev-1
+    mode: tcp
+    port: 6443
+    servers:
+      - { name: dv-kube-m1, ip: 10.0.6.10 }
+      - { name: dv-kube-m2, ip: 10.0.6.11 }
+      - { name: dv-kube-m3, ip: 10.0.6.12 }
 #  - name: rp-nossl
 #    port: 80
 #    servers: "{{ load_balancer_haproxy_rp_servers }}"
