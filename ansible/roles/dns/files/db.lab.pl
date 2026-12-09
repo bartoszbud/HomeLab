@@ -91,8 +91,8 @@ www.minio       IN      A       10.0.4.12
 minio           IN      A       10.0.4.12
 www.s3-minio    IN      A       10.0.4.12
 s3-minio        IN      A       10.0.4.12
-api-kube-dev    IN      A       10.0.6.9
-api-kube        IN      A       10.0.8.9
+api-kube-dev    IN      A       10.0.4.10
+api-kube        IN      A       10.0.4.11
 www.argocd      IN      A       10.0.4.240
 argocd          IN      A       10.0.4.240
 www.git         IN      A       10.0.4.240

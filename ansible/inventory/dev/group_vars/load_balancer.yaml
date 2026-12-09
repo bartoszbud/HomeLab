@@ -15,7 +15,7 @@ load_balancer_scripts:
 
 load_balancer_instances:
   - { name: VI_1, vrid: 101, vip: 10.0.2.20, interface: eth0 }
-  - { name: VI_2, vrid: 102, vip: 10.0.6.9, interface: eth1, track_script: [check_apiserver] }
+  - { name: VI_2, vrid: 102, vip: 10.0.4.10, interface: eth1, track_script: [check_apiserver] }
 
 load_balancer_haproxy_log: "127.0.0.1 local2"
 load_balancer_haproxy_global_maxconn: 4000
@@ -31,7 +31,7 @@ load_balancer_haproxy_frontends:
     default_backend: proxy
   - name: api-kube-dev
     mode: tcp
-    bind: "10.0.6.9:6443"
+    bind: "10.0.4.10:6443"
     default_backend: k8s-dev-1
 
 load_balancer_haproxy_backends:
