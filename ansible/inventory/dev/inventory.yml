@@ -80,49 +80,58 @@ all:
               ansible_host: dv-db1.lab.pl
               ssh_port: 22
               ansible_user: admin
-              ansible_ssh_private_key_file: ~/.ssh/lxc
+              ansible_ssh_private_key_file: ~/.ssh/vm
               ansible_become: true
             db_slave:
               ansible_host: dv-db2.lab.pl
               ssh_port: 22
               ansible_user: admin
-              ansible_ssh_private_key_file: ~/.ssh/lxc
+              ansible_ssh_private_key_file: ~/.ssh/vm
               ansible_become: true
-        kubernetes:
+        k8s_cluster:
+          children:
+            kube_control_plane:
+              hosts:
+                kube-m1:
+                  ansible_host: dv-kube-m1.lab.pl
+                  ssh_port: 22
+                  ansible_user: admin
+                  ansible_ssh_private_key_file: ~/.ssh/vm
+                  ansible_become: true
+                kube-m2:
+                  ansible_host: dv-kube-m2.lab.pl
+                  ssh_port: 22
+                  ansible_user: admin
+                  ansible_ssh_private_key_file: ~/.ssh/vm
+                  ansible_become: true
+                kube-m3:
+                  ansible_host: dv-kube-m3.lab.pl
+                  ssh_port: 22
+                  ansible_user: admin
+                  ansible_ssh_private_key_file: ~/.ssh/vm
+                  ansible_become: true
+            kube_node:
+              hosts:
+                kube-w1:
+                  ansible_host: dv-kube-w1.lab.pl
+                  ssh_port: 22
+                  ansible_user: admin
+                  ansible_ssh_private_key_file: ~/.ssh/vm
+                  ansible_become: true
+                kube-w2:
+                  ansible_host: dv-kube-w2.lab.pl
+                  ssh_port: 22
+                  ansible_user: admin
+                  ansible_ssh_private_key_file: ~/.ssh/vm
+                  ansible_become: true
+                kube-w3:
+                  ansible_host: dv-kube-w3.lab.pl
+                  ssh_port: 22
+                  ansible_user: admin
+                  ansible_ssh_private_key_file: ~/.ssh/vm
+                  ansible_become: true
+        etcd:
           hosts:
-            kube_m1:
-              ansible_host: dv-kube-m1.lab.pl
-              ssh_port: 22
-              ansible_user: admin
-              ansible_ssh_private_key_file: ~/.ssh/lxc
-              ansible_become: true
-            kube_m2:
-              ansible_host: dv-kube-m2.lab.pl
-              ssh_port: 22
-              ansible_user: admin
-              ansible_ssh_private_key_file: ~/.ssh/lxc
-              ansible_become: true
-            kube_m3:
-              ansible_host: dv-kube-m3.lab.pl
-              ssh_port: 22
-              ansible_user: admin
-              ansible_ssh_private_key_file: ~/.ssh/lxc
-              ansible_become: true
-            kube_w1:
-              ansible_host: dv-kube-w1.lab.pl
-              ssh_port: 22
-              ansible_user: admin
-              ansible_ssh_private_key_file: ~/.ssh/lxc
-              ansible_become: true
-            kube_w2:
-              ansible_host: dv-kube-w2.lab.pl
-              ssh_port: 22
-              ansible_user: admin
-              ansible_ssh_private_key_file: ~/.ssh/lxc
-              ansible_become: true
-            kube_w3:
-              ansible_host: dv-kube-w3.lab.pl
-              ssh_port: 22
-              ansible_user: admin
-              ansible_ssh_private_key_file: ~/.ssh/lxc
-              ansible_become: true
+            kube-m1:
+            kube-m2:
+            kube-m3:

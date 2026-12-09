@@ -1,0 +1,4 @@
+apiserver_loadbalancer_domain_name: "api-kube-dev.lab.pl"
+loadbalancer_apiserver:
+  address: 10.0.4.10      # VIP
+  port: 6443             # port frontendu na haproxy

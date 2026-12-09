@@ -5,7 +5,7 @@
 ;
 $TTL    86400
 @       IN      SOA     lab.pl. root.lab.pl. (
-                       20261203         ; Serial
+                       20261208         ; Serial
                          604800         ; Refresh
                           86400         ; Retry
                         2419200         ; Expire
@@ -49,10 +49,10 @@ pr-nfs1          IN      A       10.0.5.4
 pr-nfs2          IN      A       10.0.5.5       
 minio1           IN      A       10.0.5.10
 minio2           IN      A       10.0.5.11
-dv-db1           IN      A       10.0.5.21
-dv-db2           IN      A       10.0.5.22
-pr-db1           IN      A       10.0.5.24
-pr-db2           IN      A       10.0.5.25
+dv-db1           IN      A       10.0.5.10
+dv-db2           IN      A       10.0.5.11
+pr-db1           IN      A       10.0.5.15
+pr-db2           IN      A       10.0.5.16
 dv-kube-m1       IN      A       10.0.6.10
 dv-kube-m2       IN      A       10.0.6.11
 dv-kube-m3       IN      A       10.0.6.12
@@ -91,7 +91,8 @@ www.minio       IN      A       10.0.4.12
 minio           IN      A       10.0.4.12
 www.s3-minio    IN      A       10.0.4.12
 s3-minio        IN      A       10.0.4.12
-api-kube        IN      A       10.0.4.49
+api-kube-dev    IN      A       10.0.4.10
+api-kube        IN      A       10.0.4.11
 www.argocd      IN      A       10.0.4.240
 argocd          IN      A       10.0.4.240
 www.git         IN      A       10.0.4.240
