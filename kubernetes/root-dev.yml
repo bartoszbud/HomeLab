@@ -9,7 +9,7 @@ spec:
         elements:
           - name: metallb
             chart: metallb
-            chartRepo: https://metallb.github.io/helm-charts
+            chartRepo: https://metallb.github.io/metallb
             chartVersion: "0.16.2"
             namespace: metallb-system
           - name: ingress
