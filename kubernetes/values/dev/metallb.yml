@@ -1,0 +1,17 @@
+# values/metallb.yml — MINIMAL (do dokończenia)
+#
+# Chart MetallB (0.14.9) instaluje się z domyślnymi wartościami, więc puste
+# values nie zablokują syncu. ALE bez zakresu IP LoadBalbery zostaną w stanie
+# "pending" — dopisz configData pod swoją podsieć LB.
+#
+# Przykład (wg README: VLAN DC = 10.0.2.0/24):
+#
+#   configData: |
+#     address-groups:
+#       lb-pool:
+#         - 10.0.2.100-10.0.2.110
+#
+#   controller:
+#     createConfigMap: true
+#
+# (Dopóki configData jest puste — MetallB wystartuje, LB-y będą pending.)
