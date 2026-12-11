@@ -28,7 +28,7 @@ spec:
           targetRevision: '{{chartVersion}}'
           helm:
             valueFiles:
-              - $values/values/dev/{{name}}.yml
+              - $values/kubernetes/values/dev/{{name}}.yml
         - repoURL: https://github.com/bartoszbud/HomeLab.git
           targetRevision: HL-29-kubernetes-bootstrap
           ref: values
