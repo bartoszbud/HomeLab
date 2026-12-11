@@ -1,5 +1,5 @@
 - name: Hardening LXC containers
-  hosts: lxc
+  hosts: lxc, vm
   become: true
   roles:
     - { role: hardening }
