@@ -14,7 +14,7 @@ spec:
             namespace: ingress-nginx
   template:
     metadata:
-      name: '{{name}}-dev'
+      name: 'dev'
     spec:
       project: default
       sources:
