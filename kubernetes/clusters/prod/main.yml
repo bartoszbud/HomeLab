@@ -47,7 +47,7 @@ spec:
               - $values/kubernetes/values/prod/{{name}}.yml
         # source 2: repo wartości — zdefiniowane RAZ dla wszystkich aplikacji
         - repoURL: https://github.com/bartoszbud/HomeLab.git
-          targetRevision: HEAD
+          targetRevision: HL-29-kubernetes-bootstrap
           ref: values
       destination:
         server: https://kubernetes.default.svc
