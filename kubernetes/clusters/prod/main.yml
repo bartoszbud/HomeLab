@@ -1,0 +1,60 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: kubernetes-prod
+  namespace: argocd
+spec:
+  generators:
+    - list:
+        elements:
+#          - name: prometheus
+#            chart: prometheus
+#            chartRepo: https://prometheus-community.github.io/helm-charts
+#            chartVersion: "31.2.0"
+#            namespace: monitoring
+#          - name: promtail
+#            chart: promtail
+#            chartRepo: https://grafana.github.io/helm-charts
+#            chartVersion: "6.17.1"
+#            namespace: monitoring
+#          - name: loki
+#            chart: loki
+#            chartRepo: https://grafana.github.io/helm-charts
+#            chartVersion: "22.0.0"
+#            namespace: monitoring
+#          - name: grafana
+#            chart: grafana
+#            chartRepo: https://grafana-community.github.io/helm-charts
+#            chartVersion: "15.0.0"
+#            namespace: monitoring
+          - name: ingress
+            chart: ingress-nginx
+            chartRepo: https://kubernetes.github.io/ingress-nginx
+            chartVersion: "4.15.1"
+            namespace: ingress-nginx
+  template:
+    metadata:
+      name: '{{name}}'
+    spec:
+      project: default
+      sources:
+        # source 1: zewnętrzny chart Helm (różny dla każdej aplikacji)
+        - chart: '{{chart}}'
+          repoURL: '{{chartRepo}}'
+          targetRevision: '{{chartVersion}}'
+          helm:
+            valueFiles:
+              - $values/kubernetes/values/prod/{{name}}.yml
+        # source 2: repo wartości — zdefiniowane RAZ dla wszystkich aplikacji
+        - repoURL: https://github.com/bartoszbud/HomeLab.git
+          targetRevision: HEAD
+          ref: values
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: '{{namespace}}'
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
