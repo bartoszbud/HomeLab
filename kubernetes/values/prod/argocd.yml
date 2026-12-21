@@ -3,7 +3,7 @@ global:
 
 configs:
   params:
-    server.insecure: true
+    server.insecure: false
 
   cm:
     url: https://argocd.lab.pl
