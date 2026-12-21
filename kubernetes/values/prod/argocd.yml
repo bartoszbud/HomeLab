@@ -1,0 +1,45 @@
+global:
+  domain: argocd.lab.pl
+
+configs:
+  params:
+    server.insecure: true
+
+  cm:
+    url: https://argocd.lab.pl
+
+  repositories:
+    hl:
+      name: hl
+      type: git
+      url: https://github.com/bartoszbud/HL.git
+
+server:
+  service:
+    type: LoadBalancer
+  ingress:
+    enabled: true
+    ingressClassName: nginx
+    hostname: argocd.lab.pl
+    path: /
+    pathType: Prefix
+    annotations:
+      nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+      nginx.ingress.kubernetes.io/backend-protocol: HTTPS
+      nginx.ingress.kubernetes.io/proxy-connect-timeout: "300"
+      nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
+      nginx.ingress.kubernetes.io/proxy-send-timeout: "300"
+      nginx.ingress.kubernetes.io/ssl-passthrough: "true"
+    extraTls:
+      - hosts:
+          - argocd.lab.pl
+        secretName: argocd-tls
+
+repoServer:
+  env:
+    - name: HTTP_PROXY
+      value: http://proxy.lab.pl:3128
+    - name: HTTPS_PROXY
+      value: http://proxy.lab.pl:3128
+    - name: NO_PROXY
+      value: localhost,127.0.0.1,.lab.pl,.svc,.cluster.local,10.0.0.0/8
