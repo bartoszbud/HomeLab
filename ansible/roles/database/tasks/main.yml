@@ -1,0 +1,24 @@
+---
+- name: Check OS family
+  ansible.builtin.assert:
+    that: ansible_facts['os_family'] in ['Debian', 'RedHat']
+    fail_msg: "Unsupported OS family: {{ ansible_facts['os_family'] }}"
+  tags: deploy
+
+- name: Load OS specific variables
+  ansible.builtin.include_vars: "{{ ansible_facts['os_family'] }}.yml"
+  tags: deploy
+
+- name: Install PostgreSQL for the OS family
+  ansible.builtin.include_tasks:
+    file: "{{ ansible_facts['os_family'] }}.yml"
+    apply:
+      tags: deploy
+  tags: deploy
+
+- name: Start and enable PostgreSQL
+  ansible.builtin.systemd_service:
+    name: "{{ database_service }}"
+    state: started
+    enabled: true
+  tags: deploy

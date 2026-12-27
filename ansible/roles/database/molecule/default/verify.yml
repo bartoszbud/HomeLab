@@ -1,0 +1,18 @@
+---
+# Purpose: assert that the instance really ended up in the expected state.
+# Molecule calls this playbook with `molecule verify`.
+- name: Verify
+  hosts: all
+  gather_facts: false
+  become: true
+  vars:
+    database_version: 19
+  tasks:
+    - name: Query server version
+      ansible.builtin.command: runuser -u postgres -- psql -tAc "SHOW server_version"
+      register: postgres_server_version
+      changed_when: false
+
+    - name: Assert major version
+      ansible.builtin.assert:
+        that: postgres_server_version.stdout.startswith(database_version | string ~ '.')

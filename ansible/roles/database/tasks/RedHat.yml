@@ -1,0 +1,43 @@
+---
+- name: Import PGDG GPG key
+  ansible.builtin.rpm_key:
+    key: >-
+      https://download.postgresql.org/pub/repos/yum/keys/PGDG-RPM-GPG-KEY-{{
+      'AARCH64-' if ansible_facts['architecture'] == 'aarch64' else '' }}RHEL
+    state: present
+  tags: deploy
+
+- name: Add PGDG repository
+  ansible.builtin.dnf:
+    name: "{{ database_repo }}"
+    state: present
+  tags: deploy
+
+- name: Check the built-in PostgreSQL module (EL8/EL9)
+  ansible.builtin.command: dnf -q module list --disabled postgresql
+  register: database_module
+  changed_when: false
+  failed_when: false
+  check_mode: false
+  when: ansible_facts['distribution_major_version'] | int < 10
+  tags: deploy
+
+- name: Disable the built-in PostgreSQL module (EL8/EL9)
+  ansible.builtin.command: dnf -qy module disable postgresql
+  changed_when: true
+  when:
+    - ansible_facts['distribution_major_version'] | int < 10
+    - "'postgresql' not in database_module.stdout"
+  tags: deploy
+
+- name: Install PostgreSQL
+  ansible.builtin.dnf:
+    name: "postgresql{{ database_version }}-server"
+    state: present
+  tags: deploy
+
+- name: Initialize the database cluster
+  ansible.builtin.command:
+    cmd: "/usr/pgsql-{{ database_version }}/bin/postgresql-{{ database_version }}-setup initdb"
+    creates: "/var/lib/pgsql/{{ database_version }}/data/PG_VERSION"
+  tags: deploy
