@@ -12,10 +12,7 @@ module "vm" {
   cpu_type            = each.value.cpu_type
   memory_dedicated    = each.value.memory
   memory_floating     = each.value.balloon
-  disk_datastore_id   = each.value.disk_datastore_id
-  disk_import_from    = each.value.disk_import_from
-  disk_interface      = each.value.disk_interface
-  disk_size           = each.value.disk_size
+  disk                = each.value.disk
   network_bridge      = each.value.network_bridge
   ip_address          = each.value.ip_address
   gateway             = each.value.gateway

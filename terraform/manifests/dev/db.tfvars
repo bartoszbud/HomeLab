@@ -11,10 +11,14 @@ vm_instances = {
     cpu_type            = "host"
     memory              = 2048
     balloon             = 0
-    disk_datastore_id   = "local-lvm"
-    disk_import_from    = "utils:import/Rocky-10-GenericCloud-latest.x86_64.qcow2"
-    disk_interface      = "scsi0"
-    disk_size           = 50
+    disk = [
+      {
+        datastore_id = "local-lvm"
+        import_from  = "utils:import/Rocky-10-GenericCloud-latest.x86_64.qcow2"
+        interface    = "scsi0"
+        size         = 50
+      }
+    ]
     network_bridge      = "vmbr0"
     ip_address          = "10.0.5.10/24"
     gateway             = "10.0.5.1"
@@ -42,10 +46,14 @@ vm_instances = {
     cpu_type            = "host"
     memory              = 2048
     balloon             = 0
-    disk_datastore_id   = "local-lvm"
-    disk_import_from    = "utils:import/Rocky-10-GenericCloud-latest.x86_64.qcow2"
-    disk_interface      = "scsi0"
-    disk_size           = 50
+    disk = [
+      {
+        datastore_id = "local-lvm"
+        import_from  = "utils:import/Rocky-10-GenericCloud-latest.x86_64.qcow2"
+        interface    = "scsi0"
+        size         = 50
+      }
+    ]
     network_bridge      = "vmbr0"
     ip_address          = "10.0.5.11/24"
     gateway             = "10.0.5.1"
