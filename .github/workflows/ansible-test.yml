@@ -31,6 +31,8 @@ jobs:
               - 'ansible/roles/load_balancer/**'
             ansible/roles/proxy:
               - 'ansible/role/proxy/**'
+            ansible/roles/database:
+              - 'ansible/role/database/**'
 
   main:
     runs-on: ubuntu-latest

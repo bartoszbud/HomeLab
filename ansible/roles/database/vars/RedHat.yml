@@ -1,0 +1,6 @@
+---
+database_service: "postgresql-{{ database_version }}"
+database_repo: >-
+  https://download.postgresql.org/pub/repos/yum/reporpms/EL-{{
+  ansible_facts['distribution_major_version'] }}-{{
+  ansible_facts['architecture'] }}/pgdg-redhat-repo-latest.noarch.rpm

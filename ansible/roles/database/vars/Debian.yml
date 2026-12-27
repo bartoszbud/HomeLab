@@ -1,0 +1,2 @@
+---
+database_service: "postgresql@{{ database_version }}-main"

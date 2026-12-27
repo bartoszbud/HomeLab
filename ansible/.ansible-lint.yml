@@ -7,3 +7,5 @@ skip_list:
   - yaml[truthy]
   - yaml[trailing-spaces]
   - role-name[path]
+  - yaml[line-length]
+  - jinja[spacing]

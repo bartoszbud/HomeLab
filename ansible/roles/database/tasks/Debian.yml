@@ -1,0 +1,28 @@
+---
+- name: Install repository prerequisites
+  ansible.builtin.apt:
+    name:
+      - ca-certificates
+      - python3-debian
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+  tags: deploy
+
+- name: Add PGDG repository
+  ansible.builtin.deb822_repository:
+    name: pgdg
+    types: deb
+    uris: https://apt.postgresql.org/pub/repos/apt
+    suites: "{{ ansible_facts['distribution_release'] }}-pgdg"
+    components: main
+    signed_by: https://www.postgresql.org/media/keys/ACCC4CF8.asc
+  register: database_repo
+  tags: deploy
+
+- name: Install PostgreSQL
+  ansible.builtin.apt:
+    name: "postgresql-{{ database_version }}"
+    state: present
+    update_cache: true
+  tags: deploy
