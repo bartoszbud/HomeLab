@@ -45,7 +45,7 @@ spec:
             valueFiles:
               - $values/kubernetes/values/dev/{{name}}.yml
         - repoURL: https://github.com/bartoszbud/HomeLab.git
-          targetRevision: HL-29-kubernetes-bootstrap
+          targetRevision: HEAD
           ref: values
       destination:
         server: https://kubernetes.default.svc
