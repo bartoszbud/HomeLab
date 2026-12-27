@@ -1,0 +1,33 @@
+vm_instances = {
+  "k3s-hub" = {
+    name                = "k3s-hub"
+    description         = "Managed by Terraform"
+    tags                = ["k3s", "hub"]
+    target_node         = "pve0"
+    vmid                = 310
+    stop_on_destroy     = true
+    cores               = 2
+    cpu_sockets         = 1
+    cpu_type            = "host"
+    memory              = 4096
+    balloon             = 0
+    disk_datastore_id   = "local-lvm"
+    disk_import_from    = "utils:import/AlmaLinux-9-GenericCloud-latest.x86_64.qcow2"
+    disk_interface      = "scsi0"
+    disk_size           = 32
+    network_bridge      = "vmbr0"
+    ip_address          = "10.0.3.10/24"
+    gateway             = "10.0.3.1"
+    vlan_id             = 3
+    dns_domain          = "lab.pl"
+    dns_servers         = ["10.0.2.4", "10.0.2.5"]
+    username            = "admin"
+    password            = "password"
+    ssh_key             = ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO9WxYfOevySwCAucsTQka2aVpZtgQxA/foV9m/Hk5JZ vm"]
+    os_type             = "l26"
+    agent               = true
+    startup_order       = 1
+    startup_up_delay    = 10
+    reboot_after_update = true
+  }
+}
