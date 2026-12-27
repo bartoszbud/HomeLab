@@ -35,10 +35,12 @@ variable "vm_instances" {
     cpu_type            = string
     memory              = number
     balloon             = number
-    disk_datastore_id   = string
-    disk_import_from    = string
-    disk_interface      = string
-    disk_size           = number
+    disk                = list(object({
+      datastore_id = string
+      import_from  = optional(string)
+      interface    = string
+      size         = number
+    }))
     network_bridge      = string
     ip_address          = string
     gateway             = string

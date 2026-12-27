@@ -11,10 +11,14 @@ vm_instances = {
     cpu_type            = "host"
     memory              = 4096
     balloon             = 0
-    disk_datastore_id   = "local-lvm"
-    disk_import_from    = "utils:import/AlmaLinux-9-GenericCloud-latest.x86_64.qcow2"
-    disk_interface      = "scsi0"
-    disk_size           = 50
+    disk = [
+      {
+        datastore_id = "local-lvm"
+        import_from  = "utils:import/AlmaLinux-9-GenericCloud-latest.x86_64.qcow2"
+        interface    = "scsi0"
+        size         = 50
+      }
+    ]
     network_bridge      = "vmbr0"
     ip_address          = "10.0.8.10/24"
     gateway             = "10.0.8.1"
@@ -42,10 +46,14 @@ vm_instances = {
     cpu_type            = "host"
     memory              = 4096
     balloon             = 0
-    disk_datastore_id   = "local-lvm"
-    disk_import_from    = "utils:import/AlmaLinux-9-GenericCloud-latest.x86_64.qcow2"
-    disk_interface      = "scsi0"
-    disk_size           = 50
+    disk = [
+      {
+        datastore_id = "local-lvm"
+        import_from  = "utils:import/AlmaLinux-9-GenericCloud-latest.x86_64.qcow2"
+        interface    = "scsi0"
+        size         = 50
+      }
+    ]
     network_bridge      = "vmbr0"
     ip_address          = "10.0.8.11/24"
     gateway             = "10.0.8.1"
@@ -73,10 +81,14 @@ vm_instances = {
     cpu_type            = "host"
     memory              = 4096
     balloon             = 0
-    disk_datastore_id   = "local-lvm"
-    disk_import_from    = "utils:import/AlmaLinux-9-GenericCloud-latest.x86_64.qcow2"
-    disk_interface      = "scsi0"
-    disk_size           = 50
+    disk = [
+      {
+        datastore_id = "local-lvm"
+        import_from  = "utils:import/AlmaLinux-9-GenericCloud-latest.x86_64.qcow2"
+        interface    = "scsi0"
+        size         = 50
+      }
+    ]
     network_bridge      = "vmbr0"
     ip_address          = "10.0.8.12/24"
     gateway             = "10.0.8.1"
@@ -104,10 +116,14 @@ vm_instances = {
     cpu_type            = "host"
     memory              = 8192
     balloon             = 0
-    disk_datastore_id   = "local-lvm"
-    disk_import_from    = "utils:import/AlmaLinux-9-GenericCloud-latest.x86_64.qcow2"
-    disk_interface      = "scsi0"
-    disk_size           = 50
+    disk = [
+      {
+        datastore_id = "local-lvm"
+        import_from  = "utils:import/AlmaLinux-9-GenericCloud-latest.x86_64.qcow2"
+        interface    = "scsi0"
+        size         = 50
+      }
+    ]
     network_bridge      = "vmbr0"
     ip_address          = "10.0.8.13/24"
     gateway             = "10.0.8.1"
@@ -135,10 +151,14 @@ vm_instances = {
     cpu_type            = "host"
     memory              = 8192
     balloon             = 0
-    disk_datastore_id   = "local-lvm"
-    disk_import_from    = "utils:import/AlmaLinux-9-GenericCloud-latest.x86_64.qcow2"
-    disk_interface      = "scsi0"
-    disk_size           = 50
+    disk = [
+      {
+        datastore_id = "local-lvm"
+        import_from  = "utils:import/AlmaLinux-9-GenericCloud-latest.x86_64.qcow2"
+        interface    = "scsi0"
+        size         = 50
+      }
+    ]
     network_bridge      = "vmbr0"
     ip_address          = "10.0.8.14/24"
     gateway             = "10.0.8.1"
@@ -166,10 +186,14 @@ vm_instances = {
     cpu_type            = "host"
     memory              = 8192
     balloon             = 0
-    disk_datastore_id   = "local-lvm"
-    disk_import_from    = "utils:import/AlmaLinux-9-GenericCloud-latest.x86_64.qcow2"
-    disk_interface      = "scsi0"
-    disk_size           = 50
+    disk = [
+      {
+        datastore_id = "local-lvm"
+        import_from  = "utils:import/AlmaLinux-9-GenericCloud-latest.x86_64.qcow2"
+        interface    = "scsi0"
+        size         = 50
+      }
+    ]
     network_bridge      = "vmbr0"
     ip_address          = "10.0.8.15/24"
     gateway             = "10.0.8.1"

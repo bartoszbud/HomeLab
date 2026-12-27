@@ -1,36 +1,3 @@
-#tflint-ignore: terraform_unused_declarations
-/*variable "pm_api_url" {
-  description = "Proxmox API URL"
-  type        = string
-}
-
-#tflint-ignore: terraform_unused_declarations
-variable "pm_user" {
-  description = "Proxmox User"
-  type        = string
-}
-
-#tflint-ignore: terraform_unused_declarations
-variable "pm_api_token_id" {
-  description = "Proxmox API Token ID"
-  type        = string
-  sensitive   = true
-}
-
-#tflint-ignore: terraform_unused_declarations
-variable "pm_api_token_secret" {
-  description = "Proxmox API Token Secret"
-  type        = string
-  sensitive   = true
-}
-
-#tflint-ignore: terraform_unused_declarations
-variable "pm_tls_insecure" {
-  description = "Proxmox TLS Insecure"
-  type        = bool
-  default     = true
-}*/
-
 variable "name" {
   description = "Name of the VM"
   type        = string
@@ -90,26 +57,14 @@ variable "memory_floating" {
   type        = number
 }
 
-variable "disk_datastore_id" {
-  description = "Datastore ID for the disk"
-  type        = string
-}
-
-variable "disk_import_from" {
-  description = "Source for disk import"
-  type        = string
-  default     = ""
-}
-
-variable "disk_interface" {
-  description = "Disk interface type"
-  type        = string
-  default     = "virtio"
-}
-
-variable "disk_size" {
-  description = "Disk size in GB"
-  type        = string
+variable "disk" {
+  description = "List of disk configurations"
+  type = list(object({
+    datastore_id = string
+    import_from  = string
+    interface    = string
+    size         = string
+  }))
 }
 
 variable "network_bridge" {
@@ -194,32 +149,3 @@ variable "os_type" {
   type        = string
   default     = "cloud-init"
 }
-
-/*variable "vm_instances" {
-  description = "Map of VM instances to create"
-  type = map(object({
-    name         = string
-    target_node  = string
-    vmid         = number
-    onboot       = optional(bool, true)
-    agent        = number
-    memory       = number
-    balloon      = number
-    cores        = number
-    cpu_type     = optional(string, "host")
-    os_type      = optional(string, "cloud-init")
-    disk_size    = string
-    storage      = optional(string, "local-lvm")
-    boot         = string
-    clone        = string
-    scsihw       = optional(string, "virtio-scsi-pci")
-    full_clone   = optional(bool, true)
-    vm_state     = string
-    ipconfig0    = string
-    nameserver   = string
-    searchdomain = string
-    ciuser       = string
-    cipassword   = string
-    sshkeys      = string
-  }))
-}*/
