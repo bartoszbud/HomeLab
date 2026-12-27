@@ -17,11 +17,14 @@ resource "proxmox_virtual_environment_vm" "vm" {
     floating  = var.memory_floating
   }
 
-  disk {
-    datastore_id = var.disk_datastore_id
-    import_from  = var.disk_import_from
-    interface    = var.disk_interface
-    size         = var.disk_size
+  dynamic "disk" {
+    for_each = var.disk
+    content {
+      datastore_id = disk.value.datastore_id
+      import_from  = disk.value.import_from
+      interface    = disk.value.interface
+      size         = disk.value.size
+    }
   }
 
   network_device {

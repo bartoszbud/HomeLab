@@ -90,7 +90,17 @@ variable "memory_floating" {
   type        = number
 }
 
-variable "disk_datastore_id" {
+variable "disk" {
+  description = "List of disk configurations"
+  type = list(object({
+    datastore_id = string
+    import_from  = string
+    interface    = string
+    size         = string
+  }))
+}
+
+/*variable "disk_datastore_id" {
   description = "Datastore ID for the disk"
   type        = string
 }
@@ -110,7 +120,7 @@ variable "disk_interface" {
 variable "disk_size" {
   description = "Disk size in GB"
   type        = string
-}
+}*/
 
 variable "network_bridge" {
   description = "Network bridge for the VM"
